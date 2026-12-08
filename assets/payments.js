@@ -18,6 +18,30 @@ const data = await response.json();
 
 if (!data.ok) { body.textContent = data.message; return; }
 const payment= data.db.payment;
+const transaction= data.db.transactions[0];
+const gwTran = data.gateway.transaction?.[0];
+
+let trxHtml = '<p>No transaction recorded.</p>';
+let gwHtml = '<p>No gateway response recorded.</p>';
+
+if (transaction) {
+  trxHtml = `
+    <p>Message: ${esc(transaction.response_message)}</p>
+    <p>rrn: ${esc(transaction.rrn)}</p>
+    <p>Authorization code: ${esc(transaction.authorization_code)}</p>
+    <p>Last 4 digits: ${esc(transaction.card_last_digits)}</p>
+    <p>Payment date: ${esc(transaction.payment_date)}</p>
+`;}
+
+if (data.gateway) {
+  gwHtml = `
+    <p>Message: ${esc(gwTran?.response_message)}</p>
+    <p>rrn: ${esc(gwTran?.rrn)}</p>
+    <p>Amount Paid: ${esc(data.gateway.payment.amount_paid)}</p>
+    <p>Status: ${esc(data.gateway.payment.status)}</p>
+    <p>Payment date: ${esc(gwTran?.payment_date)}</p>
+  `;
+}
 
 body.innerHTML = `
   <h6>Payment (database)</h6>
@@ -29,5 +53,17 @@ body.innerHTML = `
     <p>Email: ${esc(payment.email)}</p>
 
     <hr>
-`;  });
+    <h6>Transactions (database)</h6>
+  ${trxHtml}
+      
+  <hr>
+    <h6>Gateway (API)</h6>
+  ${gwHtml}
+`; 
+  
+
+
+
+
+});
 });
