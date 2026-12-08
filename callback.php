@@ -40,3 +40,32 @@ if (($result['status'] ?? 0) == 1) {
 } else {
     exit('Could not check the payment status. Please try again.');
 }
+$stmt= $pdo->prepare(' SELECT * FROM payments WHERE gateway_payment_id=?');
+$stmt ->execute([$gatewayId]);
+$payment= $stmt->fetch();
+$stmt= $pdo->prepare(' SELECT * FROM transactions WHERE payment_id=?');
+$stmt ->execute([$payment['payment_id']]);
+$dbTran= $stmt->fetch();
+
+?>
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Payment Result</title></head>
+<body>
+  <h1> Payment Details</h1>
+  <p>Code: <?= htmlspecialchars($payment['code']) ?></p>
+  <p>Amount: <?= htmlspecialchars($payment['amount'] . ' ' . $payment['currency']) ?> </p>
+  <p>Status: <?= htmlspecialchars($payment['status']) ?></p>
+
+  <?php if ($dbTran): ?>
+   <p>Message: <?= htmlspecialchars($dbTran['response_message']) ?></p>
+   <p>RRN: <?= htmlspecialchars($dbTran['rrn']?? '') ?></p>
+   <p>Authorization Code: <?= htmlspecialchars($dbTran['authorization_code']?? '') ?></p>
+   <p>Card: <?= htmlspecialchars('**** **** **** '.$dbTran['card_last_digits']) ?></p>
+   <p>Payment Date: <?= htmlspecialchars($dbTran['payment_date']) ?></p>
+<?php else: ?>
+   <p>No transaction details available.</p>
+<?php endif; ?>
+
+</body>
+</html>
