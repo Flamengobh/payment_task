@@ -1,7 +1,6 @@
 <?php
 require __DIR__ . '/bootstrap.php';
 header('Content-Type: application/json');
-//$_POST = ['name' => 'sara', 'email' => 'sara@abc.com', 'mobile' => '36338867'];
 
 // 1) read
 $name  = trim($_POST['name'] ?? '');
