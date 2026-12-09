@@ -12,7 +12,7 @@ if (!$payment) {
     echo json_encode(['ok' => false, 'message' => 'Not found']);
     exit;
 }
-$stmt = $pdo->prepare('SELECT * FROM transactions WHERE payment_id = ?');
+$stmt = $pdo->prepare('SELECT * FROM transactions WHERE payment_id = ? ORDER BY transaction_id DESC');
 $stmt->execute([$id]);
 $transactions = $stmt->fetchAll();
 

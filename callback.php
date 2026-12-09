@@ -21,7 +21,8 @@ $result= getPayment($gatewayId);
 if (($result['status'] ?? 0) == 1) {
     $payId = $result['data']['payment']['id'];
     $status = $result['data']['payment']['status'];
-    $tran= $result['data']['transaction'][0] ?? null;
+    $trans= $result['data']['transaction']?? null;
+    $tran = $trans? end($trans) : null;
 
     $stmt = $pdo->prepare('UPDATE payments SET status = ? WHERE gateway_payment_id = ?');
     $stmt->execute([$status, $payId]);
@@ -43,7 +44,7 @@ if (($result['status'] ?? 0) == 1) {
 $stmt= $pdo->prepare(' SELECT * FROM payments WHERE gateway_payment_id=?');
 $stmt ->execute([$gatewayId]);
 $payment= $stmt->fetch();
-$stmt= $pdo->prepare(' SELECT * FROM transactions WHERE payment_id=?');
+$stmt = $pdo->prepare('SELECT * FROM transactions WHERE payment_id = ? ORDER BY transaction_id DESC LIMIT 1');
 $stmt ->execute([$payment['payment_id']]);
 $dbTran= $stmt->fetch();
 

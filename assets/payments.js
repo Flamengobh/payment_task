@@ -19,7 +19,7 @@ const data = await response.json();
 if (!data.ok) { body.textContent = data.message; return; }
 const payment= data.db.payment;
 const transaction= data.db.transactions[0];
-const gwTran = data.gateway.transaction?.[0];
+const gwTran = data.gateway.transaction?.at(-1);
 
 let trxHtml = '<p>No transaction recorded.</p>';
 let gwHtml = '<p>No gateway response recorded.</p>';

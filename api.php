@@ -50,46 +50,18 @@ function createPayment(string $code, float $amount, array $customer)
         'type' =>  'pay',
         'code' =>  $code,
         'amount' =>  $amount,
-        'amount_vat' =>  10,
-        'amount_dicount' =>  10,
         'currency' =>  'BHD',
-        'vat_rate' =>  0,
-        'vat_fixed' =>  0,
-        'discount_rate' =>  0,
-        'discount_fixed' =>  0,
-        'note' =>  'TEST PAYEMNT',
-        'description' =>  'TEST PAYMENT Item',
-        'tin' =>  '111000111222',
         'language' =>  'en',
-        'referance' =>  'ORDER_1234',
-        'link_title' =>  'order details',
-        'link_url' =>  'https://www.google.com',
         'gateway' =>  [
-            'id' =>  10117701907931638
-        ],
-        'source' =>  'E-Invoice System',
-        'field1' =>  'TEST Data 1',
-        'field2' =>  'TEST Data 2',
-        'field3' =>  'TEST Data 3',
-        'field4' =>  'TEST Data 4',
-        'field5' =>  'TEST Data 5',
+            'id' =>  $config['gateway_id']
+        ],    
         'client' =>  [
-            'entity_name' =>  'Gate-E',
-            'code' =>  'test.client',
             'name' =>  $customer['name'],
             'email' =>  $customer['email'],
-            'mobile_code' =>  '973',
             'mobile' =>  $customer['mobile'],
             'identity_number' =>  $customer['customer_id'],
-            'country' =>  'BH',
-            'city' =>  'Manama',
-            'address' =>  'Manama'
         ],
-        'notification' =>  [
-            'email_send' =>  3,
-            'whatsapp_send' =>  3,
-            'sms_send' =>  3
-        ],
+       
         'settings' =>  [
             'callback_url' => $config['base_url'] . '/callback.php',
             'redirect_url' => $config['base_url'] . '/callback.php',
